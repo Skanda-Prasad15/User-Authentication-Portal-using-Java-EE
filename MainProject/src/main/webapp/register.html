@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<title>Registration </title>
+<style type="text/css">
+body {
+  font-family: Arial, sans-serif;
+  background-color: #e6f9ec;
+  text-align: center;
+  padding-top: 70px;
+}
+
+form {
+  display: inline-block;
+  background-color: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+}
+
+input[type="text"],
+input[type="password"] {
+  width: 250px;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+input[type="submit"] {
+  background-color: #4CAF50;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+input[type="submit"]:hover {
+  background-color: #45a049;
+}
+</style>
+</head>
+<body>
+<form action="register" method="post">
+<h3>Registration</h3>
+<input type="text" placeholder=" Enter the user name" name="r.name" id="r.n">
+<br>
+<br>
+<input type="password" placeholder="Enter the Password " name="r.password" id="r.p">
+<br>
+<br>
+<input type="password" placeholder="Confirm Your Password" name="r.cpassword" id="r.cp">
+<br>
+<br>
+<input type="submit" value="Register">
+
+</form>
+
+
+
+<script>
+function validateForm(event) {
+  const password = document.getElementById("r.p").value;
+  const confirmPassword = document.getElementById("r.cp").value;
+
+  // Minimum length check
+  if (password.length < 4) {
+    alert("Password must be at least 4 characters long.");
+    event.preventDefault(); // prevent form submission
+    return false;
+  }
+
+  // Password match check
+  if (password !== confirmPassword) {
+    alert("Passwords do not match.");
+    event.preventDefault();
+    return false;
+  }
+
+  return true;
+}
+
+// Attach validation to the form's submit event
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelector("form").addEventListener("submit", validateForm);
+});
+</script>
+
+
+</body>
+</html>
